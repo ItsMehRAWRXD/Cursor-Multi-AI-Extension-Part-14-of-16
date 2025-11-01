@@ -1,0 +1,3 @@
+@echo off
+echo Starting Diggz bypass server...
+node quick-start.js

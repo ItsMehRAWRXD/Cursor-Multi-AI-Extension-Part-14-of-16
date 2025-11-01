@@ -1,0 +1,295 @@
+{
+  "name": "amazon-q-assistant",
+  "displayName": "Amazon Q Developer Assistant",
+  "description": "Amazon Q Co-Pilot for your private IDE - Real-time code completion, AWS guidance, and intelligent assistance",
+  "version": "1.0.0",
+  "publisher": "your-name",
+  "icon": "assets/amazonq-icon.png",
+  "categories": ["AI", "AWS", "Developer Tools", "Productivity"],
+  "keywords": ["amazon", "aws", "ai", "assistant", "q", "bedrock", "claude", "developer", "copilot", "codewhisperer", "completion"],
+  "engines": {
+    "ide": "^1.0.0"
+  },
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onCommand:amazonq.askQuestion",
+    "onLanguage:javascript",
+    "onLanguage:typescript",
+    "onLanguage:python",
+    "onLanguage:java",
+    "onLanguage:go",
+    "onLanguage:rust",
+    "onLanguage:cpp",
+    "onStartup"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "amazonq.askQuestion",
+        "title": "Ask Amazon Q",
+        "category": "Amazon Q",
+        "icon": "$(robot)"
+      },
+      {
+        "command": "amazonq.explainCode",
+        "title": "Explain This Code",
+        "category": "Amazon Q",
+        "icon": "$(question)"
+      },
+      {
+        "command": "amazonq.optimizeCode",
+        "title": "Optimize Code",
+        "category": "Amazon Q",
+        "icon": "$(rocket)"
+      },
+      {
+        "command": "amazonq.debugCode",
+        "title": "Debug Code",
+        "category": "Amazon Q",
+        "icon": "$(bug)"
+      },
+      {
+        "command": "amazonq.generateTests",
+        "title": "Generate Tests",
+        "category": "Amazon Q",
+        "icon": "$(beaker)"
+      },
+      {
+        "command": "amazonq.addComments",
+        "title": "Add Comments",
+        "category": "Amazon Q",
+        "icon": "$(comment)"
+      },
+      {
+        "command": "amazonq.openChat",
+        "title": "Open Amazon Q Chat",
+        "category": "Amazon Q",
+        "icon": "$(comment-discussion)"
+      },
+      {
+        "command": "amazonq.awsBestPractices",
+        "title": "AWS Best Practices",
+        "category": "Amazon Q",
+        "icon": "$(checklist)"
+      },
+      {
+        "command": "amazonq.securityReview",
+        "title": "Security Review",
+        "category": "Amazon Q",
+        "icon": "$(shield)"
+      },
+      {
+        "command": "amazonq.copilot.toggle",
+        "title": "Toggle Co-Pilot",
+        "category": "Amazon Q Co-Pilot",
+        "icon": "$(play)"
+      },
+      {
+        "command": "amazonq.copilot.clearCache",
+        "title": "Clear Co-Pilot Cache",
+        "category": "Amazon Q Co-Pilot",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "amazonq.copilot.performance",
+        "title": "Show Co-Pilot Performance",
+        "category": "Amazon Q Co-Pilot",
+        "icon": "$(graph)"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "amazonq.askQuestion",
+        "key": "ctrl+shift+q",
+        "mac": "cmd+shift+q"
+      },
+      {
+        "command": "amazonq.explainCode",
+        "key": "ctrl+shift+e",
+        "mac": "cmd+shift+e",
+        "when": "editorHasSelection"
+      },
+      {
+        "command": "amazonq.openChat",
+        "key": "ctrl+shift+c",
+        "mac": "cmd+shift+c"
+      },
+      {
+        "command": "amazonq.awsBestPractices",
+        "key": "ctrl+shift+b",
+        "mac": "cmd+shift+b",
+        "when": "editorHasSelection"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "when": "editorHasSelection",
+          "command": "amazonq.explainCode",
+          "group": "amazonq@1"
+        },
+        {
+          "when": "editorHasSelection",
+          "command": "amazonq.optimizeCode",
+          "group": "amazonq@2"
+        },
+        {
+          "when": "editorHasSelection",
+          "command": "amazonq.debugCode",
+          "group": "amazonq@3"
+        },
+        {
+          "when": "editorHasSelection",
+          "command": "amazonq.generateTests",
+          "group": "amazonq@4"
+        },
+        {
+          "when": "editorHasSelection",
+          "command": "amazonq.addComments",
+          "group": "amazonq@5"
+        },
+        {
+          "when": "editorHasSelection",
+          "command": "amazonq.awsBestPractices",
+          "group": "amazonq@6"
+        },
+        {
+          "when": "editorHasSelection",
+          "command": "amazonq.securityReview",
+          "group": "amazonq@7"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "amazonq.askQuestion"
+        },
+        {
+          "command": "amazonq.openChat"
+        },
+        {
+          "command": "amazonq.awsBestPractices"
+        }
+      ]
+    },
+    "views": {
+      "explorer": [
+        {
+          "id": "amazonqChat",
+          "name": "Amazon Q Chat",
+          "when": "true"
+        }
+      ]
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "amazonq",
+          "title": "Amazon Q",
+          "icon": "$(robot)"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Amazon Q",
+      "properties": {
+        "amazonq.awsRegion": {
+          "type": "string",
+          "default": "us-east-1",
+          "description": "AWS region for Amazon Q",
+          "enum": [
+            "us-east-1",
+            "us-west-2",
+            "eu-west-1",
+            "ap-southeast-1",
+            "ap-northeast-1"
+          ]
+        },
+        "amazonq.modelId": {
+          "type": "string",
+          "default": "anthropic.claude-3-haiku-20240307-v1:0",
+          "description": "AWS Bedrock model to use",
+          "enum": [
+            "anthropic.claude-3-haiku-20240307-v1:0",
+            "anthropic.claude-3-sonnet-20240229-v1:0",
+            "anthropic.claude-3-opus-20240229-v1:0"
+          ]
+        },
+        "amazonq.autoExplain": {
+          "type": "boolean",
+          "default": false,
+          "description": "Automatically explain code on selection"
+        },
+        "amazonq.maxTokens": {
+          "type": "number",
+          "default": 2000,
+          "description": "Maximum tokens for responses",
+          "minimum": 100,
+          "maximum": 4000
+        },
+        "amazonq.temperature": {
+          "type": "number",
+          "default": 0.1,
+          "description": "Response creativity (0.0 = focused, 1.0 = creative)",
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "amazonq.includeContext": {
+          "type": "boolean",
+          "default": true,
+          "description": "Include file context in code analysis"
+        },
+        "amazonq.timeout": {
+          "type": "number",
+          "default": 30000,
+          "description": "Request timeout in milliseconds",
+          "minimum": 5000,
+          "maximum": 120000
+        },
+        "amazonq.copilot.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable Amazon Q Co-Pilot features (code completion, inline suggestions)"
+        },
+        "amazonq.copilot.autoSuggest": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically suggest code completions as you type"
+        },
+        "amazonq.copilot.ghostText": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show ghost text suggestions (like GitHub Copilot)"
+        },
+        "amazonq.copilot.maxSuggestions": {
+          "type": "number",
+          "default": 3,
+          "description": "Maximum number of completion suggestions",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "amazonq.copilot.triggerOnType": {
+          "type": "boolean",
+          "default": true,
+          "description": "Trigger suggestions while typing"
+        },
+        "amazonq.copilot.cacheEnabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable caching for better performance"
+        },
+        "amazonq.copilot.languages": {
+          "type": "array",
+          "default": ["javascript", "typescript", "python", "java", "go", "rust", "cpp"],
+          "description": "Programming languages to enable Co-Pilot for",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "dependencies": {
+    "@aws-sdk/client-bedrock-runtime": "^3.0.0",
+    "@aws-sdk/credential-providers": "^3.0.0"
+  }
+}

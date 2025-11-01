@@ -1,0 +1,85 @@
+.editor-group {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+}
+
+.dragging {
+    opacity: 0.5;
+}
+
+.drag-over {
+    background: rgba(14, 99, 156, 0.2);
+    border: 2px dashed #0e639c;
+}
+
+.context-menu {
+    position: fixed;
+    background: #252526;
+    border: 1px solid #3c3c3c;
+    border-radius: 4px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    z-index: 10000;
+    min-width: 200px;
+}
+
+.context-item {
+    padding: 8px 12px;
+    color: #cccccc;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.context-item:hover {
+    background: #2d2d30;
+}
+
+.context-separator {
+    height: 1px;
+    background: #3c3c3c;
+    margin: 4px 0;
+}
+
+.shortcut {
+    color: #858585;
+    font-size: 11px;
+    margin-left: 16px;
+}
+
+.resizer {
+    position: absolute;
+    background: transparent;
+    z-index: 100;
+}
+
+.resizer-right {
+    right: 0;
+    top: 0;
+    width: 4px;
+    height: 100%;
+    cursor: ew-resize;
+}
+
+.resizer-top {
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    cursor: ns-resize;
+}
+
+.resizer:hover {
+    background: #0e639c;
+}
+
+#main-container {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+#main-container.split {
+    display: flex;
+}

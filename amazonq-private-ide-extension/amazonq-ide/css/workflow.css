@@ -1,0 +1,58 @@
+.quick-open, .goto-line {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 100px;
+    z-index: 2000;
+}
+
+.quick-open.hidden, .goto-line.hidden {
+    display: none;
+}
+
+#quick-open-input, #goto-line-input {
+    width: 600px;
+    padding: 12px 16px;
+    background: #1e1e1e;
+    border: 1px solid #3c3c3c;
+    color: #d4d4d4;
+    font-size: 14px;
+    outline: none;
+    border-radius: 6px 6px 0 0;
+}
+
+#goto-line-input {
+    border-radius: 6px;
+}
+
+#quick-open-results {
+    width: 600px;
+    max-height: 400px;
+    overflow-y: auto;
+    background: #252526;
+    border: 1px solid #3c3c3c;
+    border-top: none;
+    border-radius: 0 0 6px 6px;
+}
+
+.quick-open-item {
+    padding: 10px 16px;
+    cursor: pointer;
+    color: #d4d4d4;
+    font-size: 13px;
+    font-family: 'Consolas', monospace;
+}
+
+.quick-open-item:hover {
+    background: #2d2d2d;
+}
+
+.quick-open-item.selected {
+    background: #094771;
+}

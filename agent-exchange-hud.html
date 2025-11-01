@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🌍 Global Agent Exchange - Import/Export + Token Economy</title>
+<style>
+  :root{
+    --bg:#0a0a0f;--text:#ffffff;--border:#00ffff;--link:#00ffff;--hover:#00aaff;
+    --success:#00ff00;--warning:#ffaa00;--error:#ff4444;--info:#00ffff;
+  }
+
+  body{margin:0;padding:20px;font-family:monospace;background:var(--bg);color:var(--text)}
+
+  .container{max-width:1400px;margin:0 auto}
+
+  .header{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px;padding-bottom:20px;border-bottom:2px solid var(--border)}
+  .header h1{color:var(--info);margin:0}
+  .header .subtitle{color:#888;font-size:0.9em}
+
+  .stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin-bottom:30px}
+
+  .stat-card{background:rgba(255,255,255,0.05);border:1px solid var(--border);border-radius:8px;padding:20px}
+  .stat-card h3{color:var(--info);margin:0 0 15px 0;font-size:1.1em}
+  .stat-value{font-size:2em;font-weight:bold;color:var(--success);margin-bottom:10px}
+  .stat-label{color:#888;font-size:0.9em}
+
+  .controls{display:flex;gap:10px;margin-top:15px}
+  .btn{padding:8px 16px;border:1px solid var(--border);background:rgba(0,255,255,0.1);color:var(--text);border-radius:4px;cursor:pointer;transition:all 0.3s ease}
+  .btn:hover{background:rgba(0,255,255,0.2)}
+  .btn.primary{background:var(--info);color:var(--bg)}
+  .btn.danger{background:var(--error);color:#fff}
+
+  .agent-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(350px,1fr));gap:20px;margin-top:20px}
+
+  .agent-card{background:rgba(255,255,255,0.05);border:1px solid var(--border);border-radius:8px;padding:20px;position:relative}
+  .agent-header{display:flex;justify-content:space-between;align-items:start;margin-bottom:15px}
+  .agent-name{color:var(--info);font-size:1.2em;font-weight:bold}
+  .agent-origin{background:rgba(0,255,255,0.1);color:var(--info);padding:2px 8px;border-radius:12px;font-size:0.8em}
+  .agent-rating{color:var(--warning);font-size:0.9em}
+
+  .agent-description{color:#ccc;margin-bottom:15px;font-size:0.9em}
+
+  .agent-capabilities{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:15px}
+  .capability-tag{background:rgba(0,255,255,0.2);color:var(--info);padding:2px 8px;border-radius:12px;font-size:0.8em}
+
+  .token-costs{display:flex;gap:15px;margin-bottom:15px}
+  .token-cost{background:rgba(255,255,255,0.1);padding:8px;border-radius:4px;text-align:center;min-width:80px}
+  .cost-label{color:#888;font-size:0.8em}
+  .cost-value{color:var(--success);font-weight:bold;font-size:1.1em}
+
+  .agent-actions{display:flex;gap:8px}
+  .action-btn{padding:6px 12px;border:1px solid var(--border);background:rgba(0,255,255,0.1);color:var(--text);border-radius:4px;cursor:pointer;font-size:0.9em}
+  .action-btn:hover{background:rgba(0,255,255,0.2)}
+  .action-btn:disabled{background:rgba(255,255,255,0.05);color:#666;cursor:not-allowed}
+
+  .rental-status{position:fixed;top:20px;right:20px;background:rgba(10,10,15,0.95);border:1px solid var(--border);border-radius:8px;padding:15px;min-width:300px;backdrop-filter:blur(10px);z-index:1000}
+  .rental-title{color:var(--info);margin:0 0 15px 0;font-size:1.1em}
+  .rental-item{margin:8px 0;padding:8px;background:rgba(255,255,255,0.05);border-radius:4px}
+  .rental-name{color:var(--success);font-weight:bold}
+  .rental-time{color:#888;font-size:0.8em}
+
+  .learning-status{position:fixed;bottom:20px;right:20px;background:rgba(10,10,15,0.95);border:1px solid var(--border);border-radius:8px;padding:15px;min-width:300px;backdrop-filter:blur(10px);z-index:1000}
+  .learning-title{color:var(--info);margin:0 0 15px 0;font-size:1.1em}
+  .learning-progress{height:8px;background:rgba(255,255,255,0.1);border-radius:4px;overflow:hidden;margin-top:8px}
+  .learning-fill{height:100%;background:linear-gradient(90deg,var(--info) 0%,var(--success) 100%);transition:width 0.5s ease}
+  .learning-info{font-size:0.8em;color:#888;margin-top:8px}
+
+  .filters{display:flex;gap:15px;margin-bottom:20px;flex-wrap:wrap}
+  .filter-group{display:flex;flex-direction:column;gap:5px}
+  .filter-label{color:var(--info);font-size:0.9em}
+  .filter-input{padding:6px;border:1px solid var(--border);background:rgba(255,255,255,0.1);color:var(--text);border-radius:4px;font-size:0.9em}
+
+  .search-box{display:flex;gap:10px;align-items:end}
+  .search-input{flex:1;padding:8px;border:1px solid var(--border);background:rgba(255,255,255,0.1);color:var(--text);border-radius:4px}
+
+  .loading{text-align:center;padding:40px;color:#888}
+  .loading::after{content:'';display:inline-block;width:20px;height:20px;border:2px solid var(--info);border-radius:50%;border-top-color:transparent;animation:spin 1s linear infinite;margin-left:10px}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  .notification{position:fixed;top:20px;right:20px;background:rgba(255,68,68,0.9);color:#fff;padding:12px 20px;border-radius:8px;z-index:1001;backdrop-filter:blur(10px);animation:slideIn 0.3s ease}
+  .notification.success{background:rgba(0,255,0,0.9)}
+  .notification.info{background:rgba(0,255,255,0.9);color:#000}
+  @keyframes slideIn{from{transform:translateX(100%);opacity:0}to{transform:translateX(0);opacity:1}}
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div>
+        <h1>🌍 Global Agent Exchange</h1>
+        <div class="subtitle">Import/Export + Token Economy for Agentic Systems</div>
+      </div>
+      <div class="controls">
+        <button class="btn" onclick="refreshAgents()">🔄 Refresh</button>
+        <button class="btn primary" onclick="showStats()">📊 Stats</button>
+        <button class="btn" onclick="exportAllAgents()">💾 Export</button>
+      </div>
+    </div>
+
+    <div class="filters">
+      <div class="filter-group">
+        <label class="filter-label">Search Agents:</label>
+        <div class="search-box">
+          <input type="text" id="searchInput" class="search-input" placeholder="Search by name, capabilities...">
+          <button class="btn" onclick="filterAgents()">🔍 Search</button>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <label class="filter-label">Filter by Origin:</label>
+        <select id="originFilter" class="filter-input" onchange="filterAgents()">
+          <option value="">All Origins</option>
+          <option value="France">France</option>
+          <option value="Korea">Korea</option>
+          <option value="US">US</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label class="filter-label">Max Token Cost:</label>
+        <input type="number" id="maxCostFilter" class="filter-input" placeholder="Max cost" onchange="filterAgents()" style="width:100px">
+      </div>
+
+      <div class="filter-group">
+        <label class="filter-label">Capabilities:</label>
+        <select id="capabilityFilter" class="filter-input" onchange="filterAgents()">
+          <option value="">All Capabilities</option>
+          <option value="memory">Memory</option>
+          <option value="debug">Debug</option>
+          <option value="voice">Voice</option>
+          <option value="fusion">Fusion</option>
+          <option value="coding">Coding</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="loading" class="loading">Loading global agent marketplace...</div>
+
+    <div id="agentGrid" class="agent-grid" style="display:none;">
+      <!-- Agent cards will be populated here -->
+    </div>
+
+    <div class="rental-status">
+      <h3 class="rental-title">🧳 Active Rentals</h3>
+      <div id="rentalList">
+        <!-- Active rentals will appear here -->
+      </div>
+    </div>
+
+    <div class="learning-status">
+      <h3 class="learning-title">🎓 Learning Sessions</h3>
+      <div class="learning-progress">
+        <div class="learning-fill" id="learningProgress" style="width: 0%"></div>
+      </div>
+      <div class="learning-info" id="learningInfo">
+        No active learning sessions
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Initialize Global Agent Exchange
+    let globalAgentExchange;
+    let currentUserId = 'browser-user-' + Date.now();
+
+    // Initialize when page loads
+    document.addEventListener('DOMContentLoaded', () => {
+      initializeExchange();
+      loadAgents();
+      updateRentalStatus();
+      updateLearningStatus();
+      setInterval(updateRentalStatus, 5000); // Update every 5 seconds
+      setInterval(updateLearningStatus, 3000); // Update every 3 seconds
+    });
+
+    function initializeExchange() {
+      // Check if GlobalAgentExchange is available globally
+      if (typeof window.globalAgentExchange !== 'undefined') {
+        globalAgentExchange = window.globalAgentExchange;
+      } else {
+        // Create new instance if not available
+        const { GlobalAgentExchange } = window;
+        globalAgentExchange = new GlobalAgentExchange();
+        window.globalAgentExchange = globalAgentExchange;
+      }
+
+      console.log('🌍 Global Agent Exchange HUD initialized');
+    }
+
+    async function loadAgents() {
+      try {
+        document.getElementById('loading').style.display = 'block';
+        document.getElementById('agentGrid').style.display = 'none';
+
+        // In a real implementation, this would fetch from a global registry
+        // For now, use the initialized agents
+        await new Promise(resolve => setTimeout(resolve, 1000)); // Simulate loading
+
+        displayAgents();
+        document.getElementById('loading').style.display = 'none';
+        document.getElementById('agentGrid').style.display = 'grid';
+
+      } catch (error) {
+        console.error('❌ Failed to load agents:', error);
+        document.getElementById('loading').innerHTML = `❌ Failed to load agents: ${error.message}`;
+      }
+    }
+
+    function displayAgents() {
+      const grid = document.getElementById('agentGrid');
+      grid.innerHTML = '';
+
+      const filters = getCurrentFilters();
+      const agents = globalAgentExchange.getAvailableAgents(filters);
+
+      if (agents.length === 0) {
+        grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:40px;color:#888;">No agents match current filters</div>';
+        return;
+      }
+
+      agents.forEach(agent => {
+        const card = createAgentCard(agent);
+        grid.appendChild(card);
+      });
+    }
+
+    function createAgentCard(agent) {
+      const card = document.createElement('div');
+      card.className = 'agent-card';
+
+      card.innerHTML = `
+        <div class="agent-header">
+          <div class="agent-name">${agent.name}</div>
+          <div class="agent-origin">${agent.origin}</div>
+          <div class="agent-rating">⭐ ${agent.rating}</div>
+        </div>
+
+        <div class="agent-description">${agent.description}</div>
+
+        <div class="agent-capabilities">
+          ${agent.capabilities.map(cap => `<span class="capability-tag">${cap}</span>`).join('')}
+        </div>
+
+        <div class="token-costs">
+          ${agent.tokenCost.rental > 0 ? `
+            <div class="token-cost">
+              <div class="cost-label">Rental</div>
+              <div class="cost-value">${agent.tokenCost.rental} tokens</div>
+            </div>
+          ` : ''}
+          ${agent.tokenCost.learning > 0 ? `
+            <div class="token-cost">
+              <div class="cost-label">Learning</div>
+              <div class="cost-value">${agent.tokenCost.learning} tokens</div>
+            </div>
+          ` : ''}
+          ${agent.tokenCost.purchase > 0 ? `
+            <div class="token-cost">
+              <div class="cost-label">Purchase</div>
+              <div class="cost-value">${agent.tokenCost.purchase} tokens</div>
+            </div>
+          ` : ''}
+        </div>
+
+        <div class="agent-actions">
+          ${agent.tokenCost.rental > 0 ? `<button class="action-btn" onclick="rentAgent('${agent.id}')">🧳 Rent</button>` : ''}
+          ${agent.tokenCost.learning > 0 ? `<button class="action-btn" onclick="startLearning('${agent.id}')">🎓 Learn</button>` : ''}
+          <button class="action-btn" onclick="exportAgent('${agent.id}')">📤 Export</button>
+          <button class="action-btn" onclick="showAgentDetails('${agent.id}')">ℹ️ Details</button>
+        </div>
+      `;
+
+      return card;
+    }
+
+    function getCurrentFilters() {
+      return {
+        origin: document.getElementById('originFilter').value,
+        maxCost: document.getElementById('maxCostFilter').value ? parseInt(document.getElementById('maxCostFilter').value) : null,
+        capabilities: document.getElementById('capabilityFilter').value ? [document.getElementById('capabilityFilter').value] : null
+      };
+    }
+
+    function filterAgents() {
+      displayAgents();
+    }
+
+    async function rentAgent(agentId) {
+      try {
+        const rental = await globalAgentExchange.rentAgent(currentUserId, agentId, 24); // 24 hours
+        updateRentalStatus();
+        showNotification(`🧳 Successfully rented ${agentId} for 24 hours`, 'success');
+      } catch (error) {
+        showNotification(`❌ Failed to rent agent: ${error.message}`, 'error');
+      }
+    }
+
+    async function startLearning(agentId) {
+      try {
+        const session = await globalAgentExchange.startLearningSession(currentUserId, agentId);
+
+        // Start streaming memory
+        await streamLearningSession(session.id);
+
+        updateLearningStatus();
+        showNotification(`🎓 Started learning session for ${agentId}`, 'success');
+      } catch (error) {
+        showNotification(`❌ Failed to start learning: ${error.message}`, 'error');
+      }
+    }
+
+    async function streamLearningSession(sessionId) {
+      try {
+        await globalAgentExchange.streamAgentMemory(sessionId, (chunk, progress) => {
+          // Update learning progress in real-time
+          const progressBar = document.getElementById('learningProgress');
+          const info = document.getElementById('learningInfo');
+
+          progressBar.style.width = `${progress}%`;
+          info.textContent = `Learning: ${chunk.topic} (${chunk.tokens} tokens) - ${Math.round(progress)}%`;
+        });
+      } catch (error) {
+        console.error('❌ Learning session failed:', error);
+        showNotification(`❌ Learning session failed: ${error.message}`, 'error');
+      }
+    }
+
+    async function exportAgent(agentId) {
+      try {
+        const capsule = globalAgentExchange.exportAgent(agentId, 'json-capsule');
+
+        // Download the capsule
+        const blob = new Blob([capsule.data], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${agentId}-capsule.json`;
+        a.click();
+
+        URL.revokeObjectURL(url);
+        showNotification(`📤 Exported ${agentId} as capsule`, 'success');
+
+      } catch (error) {
+        showNotification(`❌ Export failed: ${error.message}`, 'error');
+      }
+    }
+
+    function showAgentDetails(agentId) {
+      const agent = globalAgentExchange.registry.get(agentId);
+      if (!agent) return;
+
+      const details = `
+Agent: ${agent.name}
+Origin: ${agent.origin}
+Rating: ⭐ ${agent.rating}
+Usage: ${agent.usageCount} times
+Last Updated: ${new Date(agent.lastUpdated).toLocaleDateString()}
+
+Capabilities:
+${agent.capabilities.map(cap => `• ${cap}`).join('\n')}
+
+Token Costs:
+${agent.tokenCost.rental > 0 ? `• Rental: ${agent.tokenCost.rental} tokens` : '• Rental: Free'}
+${agent.tokenCost.learning > 0 ? `• Learning: ${agent.tokenCost.learning} tokens` : '• Learning: Free'}
+${agent.tokenCost.purchase > 0 ? `• Purchase: ${agent.tokenCost.purchase} tokens` : ''}
+
+Lineage: ${agent.lineage.join(' → ')}
+      `;
+
+      showNotification(`ℹ️ ${agent.name} Details:\n${details}`, 'info');
+    }
+
+    function updateRentalStatus() {
+      const rentals = globalAgentExchange.getActiveRentals(currentUserId);
+      const rentalList = document.getElementById('rentalList');
+
+      if (rentals.length === 0) {
+        rentalList.innerHTML = '<div style="color:#888;text-align:center;padding:20px;">No active rentals</div>';
+        return;
+      }
+
+      rentalList.innerHTML = '';
+      rentals.forEach(rental => {
+        const item = document.createElement('div');
+        item.className = 'rental-item';
+
+        const timeLeft = Math.max(0, Math.floor((new Date(rental.endTime) - new Date()) / 1000 / 60 / 60));
+        const status = timeLeft > 0 ? `Expires in ${timeLeft}h` : 'Expired';
+
+        item.innerHTML = `
+          <div class="rental-name">${rental.agentId}</div>
+          <div class="rental-time">${status}</div>
+        `;
+
+        rentalList.appendChild(item);
+      });
+    }
+
+    function updateLearningStatus() {
+      const sessions = globalAgentExchange.getActiveLearningSessions(currentUserId);
+
+      if (sessions.length === 0) {
+        document.getElementById('learningProgress').style.width = '0%';
+        document.getElementById('learningInfo').textContent = 'No active learning sessions';
+        return;
+      }
+
+      // Show most recent session
+      const session = sessions[0];
+      document.getElementById('learningProgress').style.width = `${session.progress}%`;
+      document.getElementById('learningInfo').textContent = `Learning ${session.agentId} - ${Math.round(session.progress)}% complete`;
+    }
+
+    function refreshAgents() {
+      loadAgents();
+      showNotification('🔄 Agent marketplace refreshed', 'info');
+    }
+
+    function showStats() {
+      const stats = globalAgentExchange.getExchangeStats();
+      const message = `
+📊 Exchange Statistics:
+• Total Agents: ${stats.totalAgents}
+• Average Rating: ${stats.avgRating}⭐
+• Total Usage: ${stats.totalUsage}
+• Active Rentals: ${stats.activeRentals}
+• Active Learning: ${stats.activeLearning}
+• Total Imported: ${stats.totalImported}
+      `;
+      showNotification(message, 'info');
+    }
+
+    function exportAllAgents() {
+      try {
+        const state = globalAgentExchange.exportState();
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `agent-exchange-${new Date().toISOString().split('T')[0]}.json`;
+        a.click();
+
+        URL.revokeObjectURL(url);
+        showNotification('💾 Exchange state exported', 'success');
+
+      } catch (error) {
+        showNotification(`❌ Export failed: ${error.message}`, 'error');
+      }
+    }
+
+    function showNotification(message, type = 'info') {
+      const notification = document.createElement('div');
+      notification.className = `notification ${type}`;
+      notification.textContent = message;
+
+      document.body.appendChild(notification);
+
+      setTimeout(() => {
+        notification.style.animation = 'slideOut 0.3s ease forwards';
+        setTimeout(() => notification.remove(), 300);
+      }, 5000);
+    }
+
+    // Add CSS animation for slideOut
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes slideOut {
+        from { transform: translateX(0); opacity: 1; }
+        to { transform: translateX(100%); opacity: 0; }
+      }
+    `;
+    document.head.appendChild(style);
+
+    // Initialize search on input
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      if (e.target.value.length > 2) {
+        filterAgents();
+      } else if (e.target.value.length === 0) {
+        displayAgents();
+      }
+    });
+  </script>
+
+    <!-- BigDaddyG Auto-Connection Script -->
+    <script>
+    (function() {
+        console.log('🔗 BigDaddyG Auto-Connection loading...');
+        
+        // Auto-connection configuration
+        const config = {
+            mainServer: 'http://localhost:3000',
+            websocket: 'ws://localhost:8001',
+            fallback: 'http://localhost:3003',
+            timeout: 5000
+        };
+        
+        // Connection manager
+        class BigDaddyGConnection {
+            constructor() {
+                this.connected = false;
+                this.fallbackMode = false;
+                this.ws = null;
+                this.retryCount = 0;
+                this.maxRetries = 3;
+            }
+            
+            async connect() {
+                try {
+                    // Try main WebSocket first
+                    await this.connectWebSocket();
+                } catch (error) {
+                    console.log('⚠️ Main connection failed, trying fallback...');
+                    await this.connectFallback();
+                }
+            }
+            
+            async connectWebSocket() {
+                return new Promise((resolve, reject) => {
+                    this.ws = new WebSocket(config.websocket);
+                    
+                    this.ws.onopen = () => {
+                        console.log('✅ Connected to BigDaddyG WebSocket');
+                        this.connected = true;
+                        this.fallbackMode = false;
+                        resolve();
+                    };
+                    
+                    this.ws.onerror = (error) => {
+                        console.log('❌ WebSocket connection failed:', error);
+                        reject(error);
+                    };
+                    
+                    this.ws.onclose = () => {
+                        this.connected = false;
+                        if (this.retryCount < this.maxRetries) {
+                            this.retryCount++;
+                            console.log(`🔄 Retrying connection (${this.retryCount}/${this.maxRetries})...`);
+                            setTimeout(() => this.connect(), 2000);
+                        }
+                    };
+                    
+                    // Timeout
+                    setTimeout(() => {
+                        if (!this.connected) {
+                            this.ws.close();
+                            reject(new Error('Connection timeout'));
+                        }
+                    }, config.timeout);
+                });
+            }
+            
+            async connectFallback() {
+                try {
+                    const response = await fetch(config.fallback + '/api/fallback/status');
+                    const data = await response.json();
+                    console.log('✅ Connected to BigDaddyG Fallback mode');
+                    this.connected = true;
+                    this.fallbackMode = true;
+                } catch (error) {
+                    console.log('❌ Fallback connection also failed:', error);
+                    throw error;
+                }
+            }
+            
+            send(message) {
+                if (this.connected && !this.fallbackMode && this.ws) {
+                    this.ws.send(JSON.stringify(message));
+                } else if (this.fallbackMode) {
+                    // Handle fallback mode
+                    this.handleFallbackMessage(message);
+                }
+            }
+            
+            handleFallbackMessage(message) {
+                console.log('📤 Fallback mode - message:', message);
+                // Implement fallback message handling
+            }
+        }
+        
+        // Initialize connection
+        window.BigDaddyGConnection = new BigDaddyGConnection();
+        window.BigDaddyGConnection.connect();
+        
+        // Global functions for easy use
+        window.bigdaddyg = {
+            send: (msg) => window.BigDaddyGConnection.send(msg),
+            connected: () => window.BigDaddyGConnection.connected,
+            fallback: () => window.BigDaddyGConnection.fallbackMode
+        };
+        
+        console.log('🎉 BigDaddyG Auto-Connection ready!');
+    })();
+    </script>
+    <!-- End BigDaddyG Auto-Connection Script -->
+</body>
+</html>

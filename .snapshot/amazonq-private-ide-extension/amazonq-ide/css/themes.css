@@ -1,0 +1,585 @@
+/* Amazon Q IDE Themes */
+
+/* Dark Theme (Default) */
+body.dark-theme {
+    --bg-primary: #1e1e1e;
+    --bg-secondary: #252526;
+    --bg-tertiary: #2d2d30;
+    --bg-hover: #404040;
+    --bg-selected: #094771;
+    --bg-active: #1e1e1e;
+    
+    --text-primary: #cccccc;
+    --text-secondary: #888888;
+    --text-accent: #ff9900;
+    --text-success: #4CAF50;
+    --text-error: #f44336;
+    --text-warning: #ff9800;
+    --text-info: #2196F3;
+    
+    --border-primary: #3e3e42;
+    --border-secondary: #4e4e52;
+    --border-accent: #ff9900;
+    
+    --shadow-light: rgba(0, 0, 0, 0.3);
+    --shadow-medium: rgba(0, 0, 0, 0.5);
+    --shadow-heavy: rgba(0, 0, 0, 0.7);
+}
+
+/* Light Theme */
+body.light-theme {
+    --bg-primary: #ffffff;
+    --bg-secondary: #f3f3f3;
+    --bg-tertiary: #e8e8e8;
+    --bg-hover: #e0e0e0;
+    --bg-selected: #0078d4;
+    --bg-active: #ffffff;
+    
+    --text-primary: #333333;
+    --text-secondary: #666666;
+    --text-accent: #ff9900;
+    --text-success: #107c10;
+    --text-error: #d13438;
+    --text-warning: #ff8c00;
+    --text-info: #0078d4;
+    
+    --border-primary: #d0d0d0;
+    --border-secondary: #c0c0c0;
+    --border-accent: #ff9900;
+    
+    --shadow-light: rgba(0, 0, 0, 0.1);
+    --shadow-medium: rgba(0, 0, 0, 0.2);
+    --shadow-heavy: rgba(0, 0, 0, 0.3);
+}
+
+/* High Contrast Theme */
+body.high-contrast-theme {
+    --bg-primary: #000000;
+    --bg-secondary: #1a1a1a;
+    --bg-tertiary: #2a2a2a;
+    --bg-hover: #404040;
+    --bg-selected: #0000ff;
+    --bg-active: #000000;
+    
+    --text-primary: #ffffff;
+    --text-secondary: #cccccc;
+    --text-accent: #ffff00;
+    --text-success: #00ff00;
+    --text-error: #ff0000;
+    --text-warning: #ffff00;
+    --text-info: #00ffff;
+    
+    --border-primary: #ffffff;
+    --border-secondary: #cccccc;
+    --border-accent: #ffff00;
+    
+    --shadow-light: rgba(255, 255, 255, 0.3);
+    --shadow-medium: rgba(255, 255, 255, 0.5);
+    --shadow-heavy: rgba(255, 255, 255, 0.7);
+}
+
+/* AWS Theme */
+body.aws-theme {
+    --bg-primary: #232f3e;
+    --bg-secondary: #1a252f;
+    --bg-tertiary: #2c3e50;
+    --bg-hover: #34495e;
+    --bg-selected: #ff9900;
+    --bg-active: #232f3e;
+    
+    --text-primary: #ecf0f1;
+    --text-secondary: #bdc3c7;
+    --text-accent: #ff9900;
+    --text-success: #27ae60;
+    --text-error: #e74c3c;
+    --text-warning: #f39c12;
+    --text-info: #3498db;
+    
+    --border-primary: #34495e;
+    --border-secondary: #2c3e50;
+    --border-accent: #ff9900;
+    
+    --shadow-light: rgba(0, 0, 0, 0.4);
+    --shadow-medium: rgba(0, 0, 0, 0.6);
+    --shadow-heavy: rgba(0, 0, 0, 0.8);
+}
+
+/* GitHub Theme */
+body.github-theme {
+    --bg-primary: #0d1117;
+    --bg-secondary: #161b22;
+    --bg-tertiary: #21262d;
+    --bg-hover: #30363d;
+    --bg-selected: #1f6feb;
+    --bg-active: #0d1117;
+    
+    --text-primary: #f0f6fc;
+    --text-secondary: #8b949e;
+    --text-accent: #ff9900;
+    --text-success: #3fb950;
+    --text-error: #f85149;
+    --text-warning: #d29922;
+    --text-info: #58a6ff;
+    
+    --border-primary: #30363d;
+    --border-secondary: #21262d;
+    --border-accent: #ff9900;
+    
+    --shadow-light: rgba(0, 0, 0, 0.4);
+    --shadow-medium: rgba(0, 0, 0, 0.6);
+    --shadow-heavy: rgba(0, 0, 0, 0.8);
+}
+
+/* Apply theme variables */
+body.dark-theme,
+body.light-theme,
+body.high-contrast-theme,
+body.aws-theme,
+body.github-theme {
+    background: var(--bg-primary);
+    color: var(--text-primary);
+}
+
+/* Title Bar Theming */
+body.dark-theme #title-bar,
+body.light-theme #title-bar,
+body.high-contrast-theme #title-bar,
+body.aws-theme #title-bar,
+body.github-theme #title-bar {
+    background: var(--bg-tertiary);
+    border-bottom-color: var(--border-primary);
+}
+
+/* Menu Bar Theming */
+body.dark-theme #menu-bar,
+body.light-theme #menu-bar,
+body.high-contrast-theme #menu-bar,
+body.aws-theme #menu-bar,
+body.github-theme #menu-bar {
+    background: var(--bg-tertiary);
+    border-bottom-color: var(--border-primary);
+}
+
+/* Sidebar Theming */
+body.dark-theme #sidebar,
+body.light-theme #sidebar,
+body.high-contrast-theme #sidebar,
+body.aws-theme #sidebar,
+body.github-theme #sidebar {
+    background: var(--bg-secondary);
+    border-right-color: var(--border-primary);
+}
+
+/* Editor Theming */
+body.dark-theme #editor-area,
+body.light-theme #editor-area,
+body.high-contrast-theme #editor-area,
+body.aws-theme #editor-area,
+body.github-theme #editor-area {
+    background: var(--bg-primary);
+}
+
+/* Tab Bar Theming */
+body.dark-theme #tab-bar,
+body.light-theme #tab-bar,
+body.high-contrast-theme #tab-bar,
+body.aws-theme #tab-bar,
+body.github-theme #tab-bar {
+    background: var(--bg-tertiary);
+    border-bottom-color: var(--border-primary);
+}
+
+/* Panel Header Theming */
+body.dark-theme .panel-header,
+body.light-theme .panel-header,
+body.high-contrast-theme .panel-header,
+body.aws-theme .panel-header,
+body.github-theme .panel-header {
+    background: var(--bg-tertiary);
+    border-bottom-color: var(--border-primary);
+}
+
+body.dark-theme .panel-header h3,
+body.light-theme .panel-header h3,
+body.high-contrast-theme .panel-header h3,
+body.aws-theme .panel-header h3,
+body.github-theme .panel-header h3 {
+    color: var(--text-primary);
+}
+
+/* Status Bar Theming */
+body.dark-theme #status-bar,
+body.light-theme #status-bar,
+body.high-contrast-theme #status-bar,
+body.aws-theme #status-bar,
+body.github-theme #status-bar {
+    background: var(--text-info);
+}
+
+/* Bottom Panel Theming */
+body.dark-theme #bottom-panel,
+body.light-theme #bottom-panel,
+body.high-contrast-theme #bottom-panel,
+body.aws-theme #bottom-panel,
+body.github-theme #bottom-panel {
+    background: var(--bg-secondary);
+    border-top-color: var(--border-primary);
+}
+
+/* File Tree Theming */
+body.dark-theme .file-item:hover,
+body.light-theme .file-item:hover,
+body.high-contrast-theme .file-item:hover,
+body.aws-theme .file-item:hover,
+body.github-theme .file-item:hover {
+    background: var(--bg-hover);
+}
+
+body.dark-theme .file-item.selected,
+body.light-theme .file-item.selected,
+body.high-contrast-theme .file-item.selected,
+body.aws-theme .file-item.selected,
+body.github-theme .file-item.selected {
+    background: var(--bg-selected);
+}
+
+/* Tab Theming */
+body.dark-theme .tab:hover,
+body.light-theme .tab:hover,
+body.high-contrast-theme .tab:hover,
+body.aws-theme .tab:hover,
+body.github-theme .tab:hover {
+    background: var(--bg-hover);
+}
+
+body.dark-theme .tab.active,
+body.light-theme .tab.active,
+body.high-contrast-theme .tab.active,
+body.aws-theme .tab.active,
+body.github-theme .tab.active {
+    background: var(--bg-active);
+    border-bottom-color: var(--text-accent);
+}
+
+/* Button Theming */
+body.dark-theme .action-btn:hover,
+body.light-theme .action-btn:hover,
+body.high-contrast-theme .action-btn:hover,
+body.aws-theme .action-btn:hover,
+body.github-theme .action-btn:hover {
+    background: var(--bg-hover);
+}
+
+/* Input Theming */
+body.dark-theme input,
+body.dark-theme textarea,
+body.light-theme input,
+body.light-theme textarea,
+body.high-contrast-theme input,
+body.high-contrast-theme textarea,
+body.aws-theme input,
+body.aws-theme textarea,
+body.github-theme input,
+body.github-theme textarea {
+    background: var(--bg-primary);
+    border-color: var(--border-primary);
+    color: var(--text-primary);
+}
+
+body.dark-theme input:focus,
+body.dark-theme textarea:focus,
+body.light-theme input:focus,
+body.light-theme textarea:focus,
+body.high-contrast-theme input:focus,
+body.high-contrast-theme textarea:focus,
+body.aws-theme input:focus,
+body.aws-theme textarea:focus,
+body.github-theme input:focus,
+body.github-theme textarea:focus {
+    border-color: var(--text-accent);
+    box-shadow: 0 0 0 2px rgba(255, 153, 0, 0.2);
+}
+
+/* AI Messages Theming */
+body.dark-theme .ai-message.user,
+body.light-theme .ai-message.user,
+body.high-contrast-theme .ai-message.user,
+body.aws-theme .ai-message.user,
+body.github-theme .ai-message.user {
+    background: var(--bg-selected);
+}
+
+body.dark-theme .ai-message.assistant,
+body.light-theme .ai-message.assistant,
+body.high-contrast-theme .ai-message.assistant,
+body.aws-theme .ai-message.assistant,
+body.github-theme .ai-message.assistant {
+    background: var(--bg-tertiary);
+    border-left-color: var(--text-accent);
+}
+
+/* Quick Actions Theming */
+body.dark-theme .quick-action,
+body.light-theme .quick-action,
+body.high-contrast-theme .quick-action,
+body.aws-theme .quick-action,
+body.github-theme .quick-action {
+    background: var(--bg-secondary);
+    border-color: var(--border-primary);
+    color: var(--text-primary);
+}
+
+body.dark-theme .quick-action:hover,
+body.light-theme .quick-action:hover,
+body.high-contrast-theme .quick-action:hover,
+body.aws-theme .quick-action:hover,
+body.github-theme .quick-action:hover {
+    background: var(--bg-hover);
+    border-color: var(--text-accent);
+}
+
+/* Welcome Screen Theming */
+body.dark-theme .welcome-btn,
+body.light-theme .welcome-btn,
+body.high-contrast-theme .welcome-btn,
+body.aws-theme .welcome-btn,
+body.github-theme .welcome-btn {
+    background: var(--bg-tertiary);
+    border-color: var(--border-primary);
+    color: var(--text-primary);
+}
+
+body.dark-theme .welcome-btn:hover,
+body.light-theme .welcome-btn:hover,
+body.high-contrast-theme .welcome-btn:hover,
+body.aws-theme .welcome-btn:hover,
+body.github-theme .welcome-btn:hover {
+    background: var(--bg-hover);
+    border-color: var(--text-accent);
+}
+
+body.dark-theme .welcome-btn.primary,
+body.light-theme .welcome-btn.primary,
+body.high-contrast-theme .welcome-btn.primary,
+body.aws-theme .welcome-btn.primary,
+body.github-theme .welcome-btn.primary {
+    background: var(--text-accent);
+    border-color: var(--text-accent);
+    color: white;
+}
+
+/* Feature Items Theming */
+body.dark-theme .feature-item,
+body.light-theme .feature-item,
+body.high-contrast-theme .feature-item,
+body.aws-theme .feature-item,
+body.github-theme .feature-item {
+    background: var(--bg-tertiary);
+}
+
+body.dark-theme .feature-item:hover,
+body.light-theme .feature-item:hover,
+body.high-contrast-theme .feature-item:hover,
+body.aws-theme .feature-item:hover,
+body.github-theme .feature-item:hover {
+    background: var(--bg-hover);
+}
+
+/* Context Menu Theming */
+body.dark-theme .context-menu,
+body.light-theme .context-menu,
+body.high-contrast-theme .context-menu,
+body.aws-theme .context-menu,
+body.github-theme .context-menu {
+    background: var(--bg-tertiary);
+    border-color: var(--border-primary);
+}
+
+body.dark-theme .context-item:hover,
+body.light-theme .context-item:hover,
+body.high-contrast-theme .context-item:hover,
+body.aws-theme .context-item:hover,
+body.github-theme .context-item:hover {
+    background: var(--bg-hover);
+}
+
+/* Command Palette Theming */
+body.dark-theme .command-palette,
+body.light-theme .command-palette,
+body.high-contrast-theme .command-palette,
+body.aws-theme .command-palette,
+body.github-theme .command-palette {
+    background: var(--bg-tertiary);
+    border-color: var(--border-primary);
+}
+
+body.dark-theme .palette-header,
+body.light-theme .palette-header,
+body.high-contrast-theme .palette-header,
+body.aws-theme .palette-header,
+body.github-theme .palette-header {
+    background: var(--bg-secondary);
+    border-bottom-color: var(--border-primary);
+}
+
+body.dark-theme .command-result:hover,
+body.light-theme .command-result:hover,
+body.high-contrast-theme .command-result:hover,
+body.aws-theme .command-result:hover,
+body.github-theme .command-result:hover {
+    background: var(--bg-hover);
+}
+
+body.dark-theme .command-result.selected,
+body.light-theme .command-result.selected,
+body.high-contrast-theme .command-result.selected,
+body.aws-theme .command-result.selected,
+body.github-theme .command-result.selected {
+    background: var(--bg-selected);
+}
+
+/* AI Suggestions Theming */
+body.dark-theme .ai-suggestions,
+body.light-theme .ai-suggestions,
+body.high-contrast-theme .ai-suggestions,
+body.aws-theme .ai-suggestions,
+body.github-theme .ai-suggestions {
+    background: var(--bg-tertiary);
+    border-color: var(--text-accent);
+}
+
+body.dark-theme .suggestion-btn,
+body.light-theme .suggestion-btn,
+body.high-contrast-theme .suggestion-btn,
+body.aws-theme .suggestion-btn,
+body.github-theme .suggestion-btn {
+    background: var(--bg-secondary);
+    border-color: var(--border-primary);
+    color: var(--text-primary);
+}
+
+body.dark-theme .suggestion-btn:hover,
+body.light-theme .suggestion-btn:hover,
+body.high-contrast-theme .suggestion-btn:hover,
+body.aws-theme .suggestion-btn:hover,
+body.github-theme .suggestion-btn:hover {
+    background: var(--bg-hover);
+}
+
+/* Toast Notifications Theming */
+body.dark-theme .toast.success,
+body.light-theme .toast.success,
+body.high-contrast-theme .toast.success,
+body.aws-theme .toast.success,
+body.github-theme .toast.success {
+    background: var(--text-success);
+}
+
+body.dark-theme .toast.error,
+body.light-theme .toast.error,
+body.high-contrast-theme .toast.error,
+body.aws-theme .toast.error,
+body.github-theme .toast.error {
+    background: var(--text-error);
+}
+
+body.dark-theme .toast.warning,
+body.light-theme .toast.warning,
+body.high-contrast-theme .toast.warning,
+body.aws-theme .toast.warning,
+body.github-theme .toast.warning {
+    background: var(--text-warning);
+}
+
+body.dark-theme .toast.info,
+body.light-theme .toast.info,
+body.high-contrast-theme .toast.info,
+body.aws-theme .toast.info,
+body.github-theme .toast.info {
+    background: var(--text-info);
+}
+
+/* CodeMirror Theme Overrides */
+body.light-theme .CodeMirror {
+    background: var(--bg-primary);
+    color: var(--text-primary);
+}
+
+body.light-theme .CodeMirror-gutters {
+    background: var(--bg-secondary);
+    border-right-color: var(--border-primary);
+}
+
+body.light-theme .CodeMirror-linenumber {
+    color: var(--text-secondary);
+}
+
+body.light-theme .CodeMirror-cursor {
+    border-left-color: var(--text-accent);
+}
+
+body.light-theme .CodeMirror-selected {
+    background: var(--bg-selected);
+}
+
+/* Theme-specific accent colors */
+body.aws-theme .logo {
+    color: var(--text-accent);
+}
+
+body.aws-theme .sidebar-tab.active {
+    color: var(--text-accent);
+    border-bottom-color: var(--text-accent);
+}
+
+body.aws-theme .quick-action i {
+    color: var(--text-accent);
+}
+
+body.aws-theme .context-item i {
+    color: var(--text-accent);
+}
+
+body.aws-theme .command-result i {
+    color: var(--text-accent);
+}
+
+body.aws-theme .palette-header {
+    color: var(--text-accent);
+}
+
+/* GitHub theme specific styling */
+body.github-theme .logo {
+    color: #58a6ff;
+}
+
+body.github-theme .sidebar-tab.active {
+    color: #58a6ff;
+    border-bottom-color: #58a6ff;
+}
+
+/* High contrast theme specific styling */
+body.high-contrast-theme {
+    border: 2px solid var(--border-primary);
+}
+
+body.high-contrast-theme .tab.active {
+    border-bottom-width: 3px;
+}
+
+body.high-contrast-theme .sidebar-tab.active {
+    border-bottom-width: 3px;
+}
+
+body.high-contrast-theme .panel-tab.active {
+    border-bottom-width: 3px;
+}
+
+/* Theme transition animation */
+body {
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+#ide-container * {
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
